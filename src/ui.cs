@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.IO;
 using System.Windows;
@@ -30,7 +30,13 @@ partial class Cloud{
  try{return d.ShowDialog()==true?(question?MessageBoxResult.Yes:MessageBoxResult.OK):MessageBoxResult.No;}
  finally{consent=prev;if(token==""&&prev!=null&&prev.IsVisible)prev.Close();}
  }
- static void PluginSetup(){
+ static void PluginSetup(){ var legal=F<WrapPanel>("legalOptions"); legal.Children.Clear();
+ foreach(var item in new[]{"用户协议与隐私说明.txt","LICENSE.txt","Local/OpenList-LICENSE.txt","Local/WebView2-LICENSE.txt","Local/WebView2-NOTICE.txt"}){
+ string path=Path.GetFullPath(Path.Combine(dir,"..",item));
+ var link=Btn(item=="LICENSE.txt"?"GPL 3.0":Path.GetFileNameWithoutExtension(item).Replace("-LICENSE"," 许可").Replace("-NOTICE"," 声明"));
+ link.Click+=(s,e)=>{try{System.Diagnostics.Process.Start("notepad.exe","\""+path+"\"");}catch{Notice("无法打开文档，请检查安装目录。");}};
+ legal.Children.Add(link);
+ }
  var p=F<StackPanel>("pluginOptions");p.Children.Clear();
  var row=new WrapPanel();p.Children.Add(row);
  var ext=Btn("打开扩展目录",true);var help=Btn("安装与更新");row.Children.Add(ext);row.Children.Add(help);
@@ -70,5 +76,6 @@ partial class Cloud{
  return await browser.ExecuteScriptAsync(call+"true)")=="\"ok\""?"已勾选 "+names.Length+" 项，请核对后点击网页下载。":"请核对网页勾选项，确认后再下载。";
  }
 }
+
 
 

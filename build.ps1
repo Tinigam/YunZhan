@@ -28,6 +28,14 @@ try {
     Copy-Item extension/* dist/云栈扩展
     Copy-Item installer/安装说明.txt,docs/分享下载说明.txt dist
 
+    Copy-Item LICENSE dist/LICENSE.txt
+    Copy-Item docs/用户协议与隐私说明.txt dist
+    # Encode Chinese for Windows Installer's RichEdit control using signed UTF-16 units.
+    $body = (Get-Content docs/用户协议与隐私说明.txt -Raw -Encoding UTF8) + [Environment]::NewLine + (Get-Content LICENSE -Raw -Encoding UTF8)
+    $body = $body.Replace('\','\\').Replace('{','\{').Replace('}','\}').Replace([string][char]13,'').Replace([string][char]10,'\par ')
+    $body = [regex]::Replace($body,'[^\x00-\x7f]',{param($m) $n=[int][char]$m.Value;if($n -gt 32767){$n-=65536};"\u${n}?"})
+    $rtf = '{\rtf1\ansi\ansicpg936\uc1\deff0{\fonttbl{\f0\fnil\fcharset134 Microsoft YaHei UI;}}\f0\fs19\sa60 '+$body+'}'
+    Set-Content build/terms.rtf $rtf -Encoding ASCII
     . ./scripts/refs.ps1
     $options = @(
         '/nologo','/target:winexe','/platform:x64','/out:dist/Local/云栈.exe',
@@ -46,10 +54,9 @@ try {
         Expand-PinnedPackage wix 'https://api.nuget.org/v3-flatcontainer/wix/3.14.1/wix.3.14.1.nupkg' '15D50463C73DCE31FBEA5440AC33AF47E92D54D4188166D207E9E39577B8FE0F'
         & ./.deps/wix/tools/candle.exe -nologo -arch x64 -out build/cloud.wixobj installer/cloud.wxs
         if ($LASTEXITCODE) { throw 'WiX compilation failed' }
-        & ./.deps/wix/tools/light.exe -nologo -ext WixUIExtension -ext WixUtilExtension -cultures:zh-cn -pdbout build/cloud.wixpdb -out dist/YunZhan-1.1.0-x64.msi build/cloud.wixobj
+        & ./.deps/wix/tools/light.exe -nologo -ext WixUIExtension -ext WixUtilExtension -cultures:zh-cn -pdbout build/cloud.wixpdb -out dist/YunZhan-1.1.1-x64.msi build/cloud.wixobj
         if ($LASTEXITCODE) { throw 'WiX linking failed' }
     }
 } finally {
     Pop-Location
 }
-

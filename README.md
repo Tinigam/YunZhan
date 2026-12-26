@@ -2,7 +2,7 @@
 
 Windows 桌面网盘客户端，使用 WPF 和本地 OpenList 管理百度网盘与夸克网盘。
 
-**[下载 Windows x64 安装包](https://github.com/Tinigam/YunZhan/releases/latest/download/YunZhan-1.1.0-x64.msi)** · [版本记录](https://github.com/Tinigam/YunZhan/releases) · [浏览器扩展说明](docs/分享下载说明.txt)
+**[下载 Windows x64 安装包](https://github.com/Tinigam/YunZhan/releases/latest/download/YunZhan-1.1.1-x64.msi)** · [版本记录](https://github.com/Tinigam/YunZhan/releases) · [浏览器扩展说明](docs/分享下载说明.txt)
 
 ![概览页，使用模拟数据](docs/dashboard.png)
 
@@ -39,7 +39,7 @@ OpenList 默认仅监听本机 127.0.0.1:5244。百度授权使用 api.oplist.or
 .\build.ps1
 ~~~
 
-构建脚本会将依赖放入 .deps，生成 dist/Local/云栈.exe 和 dist/YunZhan-1.1.0-x64.msi。也可使用 -AppOnly 仅构建便携版。源代码位于 src，浏览器扩展位于 extension，WiX 安装配置位于 installer。
+构建脚本会将依赖放入 .deps，生成 dist/Local/云栈.exe 和 dist/YunZhan-1.1.1-x64.msi。也可使用 -AppOnly 仅构建便携版。源代码位于 src，浏览器扩展位于 extension，WiX 安装配置位于 installer。
 
 ## 第三方组件
 
@@ -48,3 +48,9 @@ OpenList 默认仅监听本机 127.0.0.1:5244。百度授权使用 api.oplist.or
 - [WiX Toolset](https://www.nuget.org/packages/WiX/3.14.1) 用于构建安装包
 
 本项目为第三方客户端。百度、夸克及相关标识归各自权利人所有。
+
+## 许可与隐私
+
+云栈自有代码（含扩展和构建脚本）采用 [GPL-3.0-only](LICENSE)。允许商业分发，分发受许可覆盖的衍生作品时须遵守 GPL 的源码提供和相同许可要求。第三方组件与标识保留各自的权利和许可。
+
+[用户协议、隐私说明与风险提示](docs/用户协议与隐私说明.txt)
