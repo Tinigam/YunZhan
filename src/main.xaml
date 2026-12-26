@@ -1,0 +1,125 @@
+<Window xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="云栈" Width="1160" Height="756" MinWidth="960" MinHeight="560" WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" Background="{DynamicResource cF6F8FB}" Foreground="{DynamicResource c172A40}">
+<Window.Resources>
+<Style TargetType="Button"><Setter Property="FontSize" Value="14"/><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource c44586F}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="42"/><Setter Property="Margin" Value="0,2"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Name="box" Background="{TemplateBinding Background}" CornerRadius="8" Padding="12,0"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/></Border><ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter TargetName="box" Property="Opacity" Value=".42"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="box" Property="Opacity" Value=".4"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Opacity" Value=".74"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="box" Property="Opacity" Value=".55"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style x:Key="BarPage" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="ScrollBar">
+<Setter Property="Width" Value="12"/><Setter Property="MinWidth" Value="0"/><Setter Property="Background" Value="Transparent"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+<Grid Background="Transparent">
+<Track Name="PART_Track" Orientation="{TemplateBinding Orientation}" IsDirectionReversed="True" Focusable="False">
+<Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource BarPage}"/></Track.DecreaseRepeatButton>
+<Track.Thumb><Thumb MinHeight="28"><Thumb.Template><ControlTemplate TargetType="Thumb">
+<Border Background="Transparent"><Border Name="pill" Margin="3,2" CornerRadius="4" Background="{DynamicResource c708299}" Opacity=".48"/></Border>
+<ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="pill" Property="Opacity" Value=".95"/><Setter TargetName="pill" Property="Background" Value="{DynamicResource c167E72}"/></Trigger>
+<Trigger Property="IsDragging" Value="True"><Setter TargetName="pill" Property="Opacity" Value="1"/><Setter TargetName="pill" Property="Background" Value="{DynamicResource c156B62}"/></Trigger></ControlTemplate.Triggers>
+</ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+<Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource BarPage}"/></Track.IncreaseRepeatButton>
+</Track></Grid></ControlTemplate></Setter.Value></Setter>
+<Style.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="12"/></Trigger></Style.Triggers></Style></Window.Resources><Grid Background="{DynamicResource cFFFFFF}"><Grid.RowDefinitions><RowDefinition Height="74"/><RowDefinition/></Grid.RowDefinitions>
+<Border Name="nav" Visibility="Collapsed" Padding="26,0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource cE5EAF1}"><Grid>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Left"><Image Name="mark" Width="33" Height="33"/><TextBlock Text="云栈" FontSize="23" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0"/></StackPanel>
+<Border HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="12" Padding="4" Background="{DynamicResource cF3F6F9}"><UniformGrid Rows="1" Columns="4" Width="370" Height="36">
+<Button Name="overview" Content="概览" Height="36" Margin="0" FontWeight="SemiBold"/><Button Name="files" Content="文件" Height="36" Margin="0"/><Button Name="downloads" Height="36" Margin="0" Content="传输"/><Button Name="storage" Height="36" Margin="0" Content="网盘"/></UniformGrid></Border>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"><TextBlock Name="onlineLabel" Foreground="{DynamicResource c156B62}" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="13" Text="●  已连接"/><Button Name="manage" Content="设置"/><Button Name="lock" ToolTip="锁定云栈" Content="&#xE72E;" FontFamily="Segoe MDL2 Assets"/></StackPanel>
+</Grid></Border>
+<Grid Name="body" Visibility="Collapsed" Grid.Row="1" Margin="28,10,28,14">
+<Border Name="section" Padding="0,0,0,0">
+<Grid><Grid.RowDefinitions><RowDefinition Height="60"/><RowDefinition/><RowDefinition Height="27"/></Grid.RowDefinitions>
+<Grid><TextBlock Name="heading" FontSize="23" FontWeight="SemiBold" VerticalAlignment="Center"/>
+<Border Name="findBar" HorizontalAlignment="Right" VerticalAlignment="Center" Width="245" CornerRadius="9" Background="{DynamicResource cF3F6F9}" Padding="12,9"><DockPanel>
+<TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,9,0" Foreground="{DynamicResource c63788C}"/>
+<Grid><TextBlock Name="hintSearch" Text="搜索当前目录" Foreground="{DynamicResource c63788C}" IsHitTestVisible="False"/><TextBox Name="search" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource c172A40}" CaretBrush="{DynamicResource c156B62}"/></Grid></DockPanel></Border>
+<Button Name="options" Content="下载设置" HorizontalAlignment="Right" Background="{DynamicResource cF3F6F9}" Height="34"/>
+<Button Name="recheck" Content="刷新状态" HorizontalAlignment="Right" Background="{DynamicResource cF3F6F9}" Height="34"/></Grid>
+<Grid Grid.Row="1"><DockPanel Name="browse">
+<DockPanel DockPanel.Dock="Top" Margin="0,10,0,16"><Button Name="save" DockPanel.Dock="Right" Content="下载所选" Height="36" Foreground="White" Background="{DynamicResource c166F67}" MinWidth="114"/><Button Name="all" Content="全选文件" DockPanel.Dock="Right" Height="36" Margin="0,0,12,0" Background="{DynamicResource cF3F6F9}"/>
+<Button Name="back" ToolTip="返回上一级" FontFamily="Segoe MDL2 Assets" Content="&#xE72B;" Height="32"/><Button Name="reload" ToolTip="刷新目录" FontFamily="Segoe MDL2 Assets" Content="&#xE72C;" Height="32"/>
+<Button Name="home" Content="全部文件" Foreground="{DynamicResource c156B62}" FontWeight="SemiBold"/>
+<TextBlock Name="path" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="{DynamicResource c63788C}"/></DockPanel><WrapPanel Name="commands" DockPanel.Dock="Top" Margin="0,0,0,8"/><Grid DockPanel.Dock="Top" Background="{DynamicResource cF4F7F9}" Height="36"><Grid Margin="14,0"><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="30"/><ColumnDefinition/><ColumnDefinition Width="86"/><ColumnDefinition Width="133"/><ColumnDefinition Width="136"/></Grid.ColumnDefinitions><TextBlock Grid.Column="2" Text="文件名" VerticalAlignment="Center"/><TextBlock Grid.Column="3" Text="大小" VerticalAlignment="Center"/><TextBlock Grid.Column="4" Text="修改时间" VerticalAlignment="Center"/><TextBlock Grid.Column="5" Text="操作" VerticalAlignment="Center" HorizontalAlignment="Center"/></Grid></Grid><ListBox Name="list" SelectionMode="Extended" Background="{DynamicResource cFFFFFF}" Foreground="{DynamicResource c172A40}" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+<ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border Name="row" CornerRadius="7" Background="Transparent"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource cF4F8F9}"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource cE1F3EE}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
+<ListBox.ItemTemplate><DataTemplate><Grid Height="{DynamicResource rowHeight}" Margin="12,0"><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="30"/><ColumnDefinition/><ColumnDefinition Width="86"/><ColumnDefinition Width="133"/><ColumnDefinition Width="136"/></Grid.ColumnDefinitions>
+<CheckBox VerticalAlignment="Center" IsChecked="{Binding IsSelected,RelativeSource={RelativeSource AncestorType=ListBoxItem},Mode=TwoWay}" ToolTip="选择文件"></CheckBox>
+<Image Grid.Column="1" Source="{Binding ProviderLogo}" Width="21" Height="21" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Grid.Column="1" Text="{Binding Icon}" FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource c167E72}" FontSize="18" VerticalAlignment="Center"/>
+<TextBlock Grid.Column="2" Text="{Binding Name}" Margin="0,0,10,0" ToolTip="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+<TextBlock Grid.Column="3" Text="{Binding Size}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource c63788C}"/>
+<TextBlock Grid.Column="4" Text="{Binding Date}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource c63788C}"/>
+<StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Center"><Button Tag="rowAction" Content="{Binding Action}" Background="{DynamicResource cE1F3EE}" Foreground="{DynamicResource c156B62}" Height="31" FontSize="13"/><Button Tag="folderDownload" Content="下载" FontSize="13" Margin="5,0,0,0" Height="31"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding IsFolder}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Button.Style></Button></StackPanel>
+</Grid></DataTemplate></ListBox.ItemTemplate></ListBox>
+</DockPanel><DockPanel Name="tasks" Visibility="Collapsed">
+<DockPanel DockPanel.Dock="Top" Margin="0,5,0,16"><Button Name="showQueue" Content="开始队列" DockPanel.Dock="Right" Height="34" Foreground="White" Background="{DynamicResource c166F67}"/><Button Name="tabLive" Content="下载中" Height="36"/><Button Name="tabDone" Content="已完成" Height="36" Margin="6,2"/><TextBlock Name="queueCount" VerticalAlignment="Center" Margin="12,0" FontSize="13" Foreground="{DynamicResource c63788C}"/></DockPanel>
+<ScrollViewer Name="taskScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,10,0">
+<Border Name="activeBox" BorderBrush="{DynamicResource cE5EAF1}" BorderThickness="1" CornerRadius="14" Padding="18">
+<StackPanel><Grid Margin="0,0,0,16"><Grid.ColumnDefinitions><ColumnDefinition Width="60"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+<Border Width="46" Height="46" Background="{DynamicResource cE1F3EE}" CornerRadius="12" HorizontalAlignment="Left"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE896;" Foreground="{DynamicResource c156B62}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="21"/></Border>
+<StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Name="filename" Text="还没有下载任务" TextTrimming="CharacterEllipsis" FontSize="17" FontWeight="SemiBold"/><TextBlock Name="source" Text="在「我的文件」勾选文件，点击「下载所选」" Foreground="{DynamicResource c63788C}" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,4,0,0"/></StackPanel>
+<Border Grid.Column="2" Background="{DynamicResource cE1F3EE}" CornerRadius="14" Padding="13,6" Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Name="state" Text="空闲" FontSize="13" Foreground="{DynamicResource c156B62}"/></Border></Grid>
+<Grid><TextBlock Name="bytes" Text="0 B / 0 B" FontSize="14"/><TextBlock Name="percent" HorizontalAlignment="Right" Text="0%" FontWeight="SemiBold" Foreground="{DynamicResource c156B62}"/></Grid>
+<Border Height="8" Margin="0,7,0,12" Background="{DynamicResource cE8EEEF}" CornerRadius="4" Name="track"><Border Name="fill" Width="0" Background="{DynamicResource c167E72}" HorizontalAlignment="Left" CornerRadius="4"/></Border><DockPanel Margin="0,0,0,14"><Button Name="cancelTask" Content="取消下载" DockPanel.Dock="Right" Height="34" Background="{DynamicResource cF3F6F9}"/><Button Name="pause" DockPanel.Dock="Right" Height="34" MinWidth="88" Background="{DynamicResource c166F67}" Foreground="White" Content="暂停" Margin="6,2"/><Button Name="folder" Content="打开文件夹" DockPanel.Dock="Right" Height="34"/>
+<TextBlock Name="mode" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/></DockPanel><UniformGrid Columns="3" Margin="0,0,0,12">
+<StackPanel><TextBlock Text="速度" Foreground="{DynamicResource c63788C}" FontSize="13"/><TextBlock Name="speed" Text="—" FontSize="23" FontWeight="SemiBold" Margin="0,4,0,0"/></StackPanel>
+<StackPanel><TextBlock Text="预计剩余" Foreground="{DynamicResource c63788C}" FontSize="13"/><TextBlock Name="eta" Text="—" FontSize="23" FontWeight="SemiBold" Margin="0,4,0,0"/></StackPanel>
+<StackPanel><TextBlock Text="下载用时" Foreground="{DynamicResource c63788C}" FontSize="13"/><TextBlock Name="elapsed" Text="00:00" FontSize="23" FontWeight="SemiBold" Margin="0,4,0,0"/></StackPanel></UniformGrid>
+<Border CornerRadius="14" Padding="17,13" Background="{DynamicResource cF3F6F9}">
+<StackPanel>
+<Grid><TextBlock Text="速度" FontWeight="SemiBold"/><TextBlock Name="stats" Text="平均 —     峰值 —" Foreground="{DynamicResource c63788C}" FontSize="12" HorizontalAlignment="Right"/></Grid>
+<Grid Height="66" Margin="0,8,0,4" ClipToBounds="True"><UniformGrid Rows="3"><Border BorderThickness="0,1" BorderBrush="{DynamicResource cE8EEEF}"/><Border/><Border BorderThickness="0,1" BorderBrush="{DynamicResource cE8EEEF}"/></UniformGrid>
+<Canvas Name="plot"><Polygon Name="area" Opacity=".14" Fill="{DynamicResource c167E72}"/><Polyline Name="line" Stroke="{DynamicResource c167E72}" StrokeThickness="2.2" StrokeLineJoin="Round"/></Canvas></Grid>
+<Grid><TextBlock Text="60 秒前" Foreground="{DynamicResource c63788C}" FontSize="12"/><TextBlock Text="现在" Foreground="{DynamicResource c63788C}" HorizontalAlignment="Right" FontSize="12"/></Grid>
+</StackPanel></Border><DockPanel Margin="0,8,0,2"><TextBlock Name="connections" DockPanel.Dock="Right" FontSize="12" Foreground="{DynamicResource c63788C}" Margin="10,0,0,0"/><TextBlock Name="rate" TextWrapping="Wrap" Foreground="{DynamicResource c63788C}" FontSize="13"/></DockPanel>
+<TextBlock Name="location" Margin="0,6,0,0" Foreground="{DynamicResource c63788C}" TextTrimming="CharacterEllipsis" FontSize="13"/>
+</StackPanel></Border>
+<StackPanel Name="empty" HorizontalAlignment="Center" Margin="0,85,0,0"><TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="38" Foreground="{DynamicResource c167E72}" HorizontalAlignment="Center"/><TextBlock Name="emptyTitle" Text="没有下载任务" FontSize="19" Margin="0,22,0,16"/><Button Name="choose" Content="去选择文件" Background="{DynamicResource cE1F3EE}" Foreground="{DynamicResource c156B62}"/></StackPanel>
+<StackPanel Name="queueBox" Margin="0,18,0,0"><TextBlock Name="queueTitle" FontWeight="SemiBold" Margin="0,0,0,10"/><StackPanel Name="queueRows"/></StackPanel>
+</StackPanel></ScrollViewer></DockPanel>
+<ScrollViewer Name="drives" Visibility="Collapsed" VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,6,10,0">
+<TextBlock Name="mounts" Margin="0,0,0,16" Foreground="{DynamicResource c63788C}"/>
+<StackPanel Name="accounts"/>
+
+</StackPanel></ScrollViewer><ScrollViewer Name="prefs" Visibility="Collapsed" VerticalScrollBarVisibility="Auto"><StackPanel Margin="4,4,18,12">
+<TextBlock Text="外观与启动" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/><Border CornerRadius="12" Padding="18" Background="{DynamicResource cF3F6F9}" Margin="0,0,0,22"><StackPanel Name="personal"/></Border><TextBlock Text="下载位置" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+<Border CornerRadius="12" Padding="18" Background="{DynamicResource cF3F6F9}"><StackPanel>
+<DockPanel><Button DockPanel.Dock="Right" Name="changeDir" Content="更改目录" Background="{DynamicResource c166F67}" Foreground="White" Height="36" Margin="12,0,0,0"/>
+<TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="21" VerticalAlignment="Center" Foreground="{DynamicResource c156B62}" Margin="0,0,13,0"/>
+<TextBlock Name="dirPath" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="15"/></DockPanel>
+<WrapPanel Margin="0,10,0,4"><Button Name="openDir" Content="打开目录" Height="32" Background="{DynamicResource cFFFFFF}"/><Button Name="resetDir" Content="恢复系统下载目录" Height="32" Margin="9,0"/></WrapPanel>
+<CheckBox Name="askDir" Margin="0,13,0,0" VerticalContentAlignment="Center" Foreground="{DynamicResource c172A40}" Content="每次下载前询问保存位置"/>
+<TextBlock Name="dirInfo" TextWrapping="Wrap" FontSize="13" Margin="0,12,0,0" Foreground="{DynamicResource c63788C}"/>
+</StackPanel></Border>
+<TextBlock Text="浏览器扩展" FontSize="18" FontWeight="SemiBold" Margin="0,22,0,10"/><Border CornerRadius="12" Padding="18" Background="{DynamicResource cF3F6F9}"><StackPanel Name="pluginOptions"/></Border>
+<TextBlock Name="appearance" Margin="0,16,0,4"/><Expander Header="连接诊断" Foreground="{DynamicResource c172A40}" Margin="0,14"><StackPanel Margin="16,12"><TextBlock Name="status"/><TextBlock Text="OpenList   ·   127.0.0.1:5244" Margin="0,5"/><TextBlock Name="lifecycle" TextWrapping="Wrap"/><Button Name="power" HorizontalAlignment="Left" Content="停止服务"/></StackPanel></Expander>
+</StackPanel></ScrollViewer></Grid>
+<TextBlock Name="note" Grid.Row="2" VerticalAlignment="Bottom" Foreground="{DynamicResource c62778B}" TextTrimming="CharacterEllipsis"/></Grid></Border>
+<ScrollViewer Name="dashboard" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+<Grid MinHeight="542" Margin="3,12,4,4">
+<Grid.RowDefinitions><RowDefinition Height="1.04*" MinHeight="265"/><RowDefinition Height="*" MinHeight="269"/></Grid.RowDefinitions>
+<Grid Margin="0,0,0,22"><Grid.ColumnDefinitions><ColumnDefinition Width="38*"/><ColumnDefinition Width="62*"/></Grid.ColumnDefinitions>
+<Border BorderBrush="{DynamicResource cE5EAF1}" BorderThickness="0,0,1,0" Padding="0,0,29,0">
+<StackPanel VerticalAlignment="Center">
+<TextBlock Name="dashStatus" FontWeight="SemiBold" FontSize="19" Text="暂无下载任务"/>
+<StackPanel Orientation="Horizontal" Margin="0,1,0,8"><TextBlock Name="dashNumber" FontSize="56" FontFamily="Segoe UI" FontWeight="Bold" Text="0"/><TextBlock Name="dashUnit" Text="MB/s" FontWeight="SemiBold" FontSize="23" Foreground="{DynamicResource c63788C}" VerticalAlignment="Bottom" Margin="9,0,0,10"/></StackPanel>
+<DockPanel><TextBlock Name="dashPct" DockPanel.Dock="Right" Margin="10,0,0,0" Foreground="{DynamicResource c63788C}"/><TextBlock Name="dashFile" FontSize="15" TextTrimming="CharacterEllipsis"/></DockPanel>
+<Border Name="dashTrack" Height="7" Background="{DynamicResource cE8EEEF}" Margin="0,12,0,9" CornerRadius="4"><Border Name="dashFill" Background="{DynamicResource c156B62}" HorizontalAlignment="Left" CornerRadius="4" Width="0"/></Border>
+<TextBlock Name="dashBytes" FontSize="13" Foreground="{DynamicResource c63788C}"/>
+<StackPanel Orientation="Horizontal" Margin="0,15,0,0"><Button Name="dashPlay" Height="35" MinWidth="88" Background="{DynamicResource cE1F3EE}" Foreground="{DynamicResource c156B62}"/><Button Name="dashCancel" Height="35" Content="取消" Visibility="Collapsed" Margin="5,0"/><Button Name="dashTasks" Height="35" Margin="8,0" Content="传输  →"/></StackPanel>
+</StackPanel></Border>
+<Grid Grid.Column="1" Margin="30,8,0,4"><Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition/><RowDefinition Height="26"/></Grid.RowDefinitions>
+<DockPanel><TextBlock Text="速度" FontWeight="SemiBold" FontSize="19"/><TextBlock Text="最近 60 秒" Foreground="{DynamicResource c63788C}" HorizontalAlignment="Right" FontSize="13"/></DockPanel>
+<Canvas Grid.Row="1" Name="dashPlot" ClipToBounds="True" Background="Transparent"/>
+<Grid Grid.Row="2" Margin="60,4,0,0"><TextBlock Text="60 秒前" Foreground="{DynamicResource c63788C}" FontSize="12"/><TextBlock HorizontalAlignment="Center" Text="30 秒前" Foreground="{DynamicResource c63788C}" FontSize="12"/><TextBlock HorizontalAlignment="Right" Text="现在" Foreground="{DynamicResource c63788C}" FontSize="12"/></Grid></Grid>
+</Grid>
+<Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource cE5EAF1}" Padding="0,21,0,0"><Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="58*"/><ColumnDefinition Width="42*"/></Grid.ColumnDefinitions>
+<Border BorderBrush="{DynamicResource cE5EAF1}" BorderThickness="0,0,1,0" Padding="0,0,26,0">
+<DockPanel><DockPanel DockPanel.Dock="Top" Height="36"><Button DockPanel.Dock="Right" Name="dashHistory" Content="全部记录  →" Height="32"/><TextBlock Text="最近下载" FontSize="19" VerticalAlignment="Center" FontWeight="SemiBold"/></DockPanel>
+<StackPanel Name="recentRows" Margin="0,8,0,0"/></DockPanel></Border>
+<Grid Grid.Column="1" Margin="29,0,0,0"><Grid.RowDefinitions><RowDefinition Height="36"/><RowDefinition/><RowDefinition/><RowDefinition Height="58"/></Grid.RowDefinitions>
+<DockPanel><Button Name="add" DockPanel.Dock="Right" Content="管理网盘  →" Height="32"/><TextBlock Text="我的网盘" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="19"/></DockPanel>
+<Button Name="bdQuick" Grid.Row="1" Height="52" HorizontalContentAlignment="Stretch"><DockPanel><Image Name="bdIcon" Width="26" Height="26" Margin="0,0,12,0"/><TextBlock Text="百度网盘" FontSize="16" VerticalAlignment="Center"/><TextBlock Name="bdState" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource c63788C}"/></DockPanel></Button>
+<Button Name="qQuick" Grid.Row="2" Height="52" HorizontalContentAlignment="Stretch"><DockPanel><Image Name="quarkIcon" Width="26" Height="26" Margin="0,0,12,0"/><TextBlock Text="夸克网盘" FontSize="16" VerticalAlignment="Center"/><TextBlock Name="qState" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource c63788C}"/></DockPanel></Button>
+<Border Grid.Row="3" VerticalAlignment="Center" BorderBrush="{DynamicResource c156B62}" BorderThickness="1.4" CornerRadius="10"><Button Name="share" Content="＋  通过链接下载" Height="42" FontSize="16" FontWeight="SemiBold" Margin="0" Foreground="{DynamicResource c156B62}"/></Border>
+</Grid></Grid></Border></Grid></ScrollViewer></Grid>
+<Grid Name="login" Grid.RowSpan="2" Background="{DynamicResource cF1F6F6}"><Border Width="404" Background="{DynamicResource cFFFFFF}" CornerRadius="24" VerticalAlignment="Center" Padding="40">
+<StackPanel><Image Name="logo" Width="74" Height="74"/><TextBlock Text="云栈" HorizontalAlignment="Center" FontSize="29" Margin="0,14,0,8" FontWeight="Bold"/><TextBlock Text="Windows Hello / PIN" HorizontalAlignment="Center" Foreground="{DynamicResource c63788C}"/>
+<TextBlock Name="tip" Text="正在检查系统验证…" TextWrapping="Wrap" TextAlignment="Center" Margin="0,24,0,15" Foreground="{DynamicResource c607789}"/>
+<Button Name="pinOptions" Visibility="Collapsed" Content="Windows 登录选项"/><Button Name="hello" Content="重新验证" Background="{DynamicResource c166F67}" Foreground="White" IsDefault="True"/>
+</StackPanel></Border></Grid></Grid></Window>

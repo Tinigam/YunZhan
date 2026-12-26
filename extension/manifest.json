@@ -1,0 +1,11 @@
+{
+ "manifest_version":3,
+ "name":"云栈 · 分享下载",
+ "version":"1.1.0",
+ "description":"从百度、夸克分享页打开本机云栈。传递分享地址、链接自带的提取码、当前目录和已勾选的文件名。",
+ "permissions":["contextMenus","storage"],
+ "background":{"service_worker":"menu.js"},
+ "action":{"default_popup":"popup.html","default_title":"云栈分享下载"},
+ "content_scripts":[{"matches":["https://pan.baidu.com/*","https://pan.quark.cn/*"],"js":["bridge.js","page.js"],"run_at":"document_start"}]
+}
+

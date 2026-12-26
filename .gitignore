@@ -1,0 +1,17 @@
+/dist/
+/.deps/
+/build/
+**/data/
+*.db*
+*.part
+*.msi
+*.exe
+*.dll
+*.zip
+*.log
+*.wixobj
+*.wixpdb
+session.*
+.env*
+.vs/
+*.user

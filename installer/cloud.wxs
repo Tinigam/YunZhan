@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+<Product Id="*" Name="云栈" Language="2052" Codepage="936" Version="1.1.0" Manufacturer="云栈" UpgradeCode="1FB96A83-0935-4913-91B4-027DBBD46544">
+<Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" SummaryCodepage="936" Description="云栈 · Windows 安装程序"/>
+<MajorUpgrade DowngradeErrorMessage="已安装更新版本的云栈。"/>
+<MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+<Condition Message="请使用 64 位 Windows 10 或更新版本。">Installed OR (VersionNT64 AND VersionNT &gt;= 603)</Condition>
+<Icon Id="YunZhan.ico" SourceFile="assets\icon.ico"/>
+<Property Id="ARPPRODUCTICON" Value="YunZhan.ico"/>
+<Property Id="ARPNOMODIFY" Value="1"/>
+<Property Id="DESKTOPLINK" Value="1" Secure="yes"/>
+<Property Id="APPROOT" Secure="yes"/>
+<Property Id="WIXUI_INSTALLDIR" Value="APPROOT"/>
+<Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="启动云栈"/>
+<Property Id="WixShellExecTarget" Value="[#MainExecutable]"/>
+<CustomAction Id="LaunchCloud" BinaryKey="WixCA" DllEntry="WixShellExec" Impersonate="yes" Return="ignore"/>
+<Property Id="DefaultUIFont" Value="NormalFont"/>
+<Directory Id="TARGETDIR" Name="SourceDir">
+ <Directory Id="LocalAppDataFolder"><Directory Id="ProgramsDir" Name="Programs"><Directory Id="APPROOT" Name="YunZhan">
+ <Directory Id="LOCAL" Name="Local"/>
+ <Directory Id="EXTENSION" Name="云栈扩展"/>
+ </Directory></Directory></Directory>
+ <Directory Id="ProgramMenuFolder"/>
+ <Directory Id="DesktopFolder"/>
+</Directory>
+<DirectoryRef Id="LOCAL">
+ <Component Id="Client" Guid="0840F432-8403-413F-9426-EBAB262A95B5" Win64="yes">
+ <File Id="MainExecutable" Source="dist\Local\云栈.exe" Name="云栈.exe" />
+ <File Id="ClientConfig" Source="dist\Local\云栈.exe.config"/>
+ <File Id="Backend" Source="dist\Local\openlist.exe"/>
+ <File Id="WebCore" Source="dist\Local\Microsoft.Web.WebView2.Core.dll"/>
+ <File Id="WebWpf" Source="dist\Local\Microsoft.Web.WebView2.Wpf.dll"/>
+ <File Id="WebLoader" Source="dist\Local\WebView2Loader.dll"/>
+ <File Id="WebLicense" Source="dist\Local\WebView2-LICENSE.txt"/>
+ <File Id="WebNotice" Source="dist\Local\WebView2-NOTICE.txt"/>
+ <File Id="OpenLicense" Source="installer\OpenList-LICENSE.txt"/>
+ <RegistryValue Root="HKCU" Key="Software\YunZhan\Installer" Name="Path" Type="string" Value="[LOCAL]" KeyPath="yes"/>
+ <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="云栈" Target="[#MainExecutable]" WorkingDirectory="LOCAL" Icon="YunZhan.ico" IconIndex="0"/>
+ </Component>
+</DirectoryRef>
+<DirectoryRef Id="DesktopFolder"><Component Id="DesktopLink" Guid="6044B48C-8B95-4C02-9252-024B83E14D2E">
+<Condition>DESKTOPLINK</Condition>
+<RegistryValue Root="HKCU" Key="Software\YunZhan\Installer" Name="Desktop" Type="integer" Value="1" KeyPath="yes"/>
+<Shortcut Id="DesktopShortcut" Name="云栈" Target="[LOCAL]云栈.exe" WorkingDirectory="LOCAL" Icon="YunZhan.ico" IconIndex="0"/>
+</Component></DirectoryRef>
+<DirectoryRef Id="EXTENSION"><Component Id="ExtensionFiles" Guid="A3C13BDE-C566-4B0B-989B-F399FCEAF39A">
+<File Id="Manifest" Source="extension\manifest.json"/><File Id="Menu" Source="extension\menu.js"/>
+<File Id="Bridge" Source="extension\bridge.js"/><File Id="Page" Source="extension\page.js"/>
+<File Id="Popup" Source="extension\popup.html"/><File Id="PopupScript" Source="extension\popup.js"/>
+<RegistryValue Root="HKCU" Key="Software\YunZhan\Installer" Name="Extension" Type="integer" Value="1" KeyPath="yes"/>
+</Component></DirectoryRef>
+<DirectoryRef Id="APPROOT"><Component Id="Guide" Guid="5CFCE72B-8DD3-47EE-A7A6-536953955713">
+<RemoveFolder Id="CleanClient" Directory="LOCAL" On="uninstall"/>
+<RemoveFolder Id="CleanExt" Directory="EXTENSION" On="uninstall"/>
+<RemoveFolder Id="CleanApp" Directory="APPROOT" On="uninstall"/>
+<RemoveFolder Id="CleanPrograms" Directory="ProgramsDir" On="uninstall"/><File Id="ReadMe" Source="installer\安装说明.txt"/>
+<File Id="ShareHelp" Source="docs\分享下载说明.txt"/>
+<RegistryValue Root="HKCU" Key="Software\YunZhan\Installer" Name="Help" Type="integer" Value="1" KeyPath="yes"/>
+</Component></DirectoryRef>
+<Feature Id="Complete" Title="云栈" Level="1"><ComponentRef Id="Client"/><ComponentRef Id="ExtensionFiles"/><ComponentRef Id="Guide"/><ComponentRef Id="DesktopLink"/></Feature>
+<Binary Id="CloudIcon" SourceFile="assets\icon.ico"/>
+<UI><TextStyle Id="WixUI_Font_Normal" FaceName="Microsoft YaHei UI" Size="9"/>
+<TextStyle Id="WixUI_Font_Bigger" FaceName="Microsoft YaHei UI" Size="11" Bold="yes"/>
+<TextStyle Id="WixUI_Font_Title" FaceName="Microsoft YaHei UI" Size="9" Bold="yes"/>
+<TextStyle Id="NormalFont" FaceName="Microsoft YaHei UI" Size="9"/>
+<TextStyle Id="CloudTitle" FaceName="Microsoft YaHei UI" Size="17" Bold="yes" Red="15" Green="106" Blue="91"/>
+<TextStyle Id="CloudSmall" FaceName="Microsoft YaHei UI" Size="9" Red="79" Green="92" Blue="101"/>
+<Dialog Id="CloudWelcome" Width="370" Height="242" Title="云栈安装程序">
+<Control Id="Logo" Type="Icon" X="20" Y="18" Width="36" Height="36" Text="CloudIcon" IconSize="48" FixedSize="yes"/>
+<Control Id="Title" Type="Text" X="67" Y="19" Width="280" Height="26" Text="{\CloudTitle}安装云栈"/>
+<Control Id="Subtitle" Type="Text" X="68" Y="48" Width="270" Height="18" Text="{\CloudSmall}网盘管理与下载"/>
+<Control Id="Line1" Type="Line" X="20" Y="76" Width="330" Height="0"/>
+<Control Id="Location" Type="Text" X="21" Y="91" Width="325" Height="16" Text="安装位置  ·  仅当前用户"/>
+<Control Id="Path" Type="PathEdit" X="21" Y="111" Width="259" Height="21" Property="WIXUI_INSTALLDIR" Indirect="yes"/>
+<Control Id="Browse" Type="PushButton" X="285" Y="110" Width="64" Height="23" Text="浏览…">
+<Publish Property="_BrowseProperty" Value="APPROOT" Order="1">1</Publish>
+<Publish Event="SpawnDialog" Value="BrowseDlg" Order="2">1</Publish>
+</Control>
+<Control Id="Shortcut" Type="CheckBox" X="21" Y="153" Width="295" Height="18" Property="DESKTOPLINK" CheckBoxValue="1" Text="创建桌面快捷方式"/>
+<Control Id="Line2" Type="Line" X="0" Y="194" Width="370" Height="0"/>
+<Control Id="Install" Type="PushButton" X="194" Y="205" Width="76" Height="24" Default="yes" Text="下一步"><Publish Event="SetTargetPath" Value="APPROOT" Order="1">1</Publish><Publish Event="NewDialog" Value="CloudConfirm" Order="2">1</Publish></Control>
+<Control Id="Cancel" Type="PushButton" X="278" Y="205" Width="72" Height="24" Cancel="yes" Text="取消"><Publish Event="EndDialog" Value="Exit">1</Publish></Control>
+</Dialog>
+<Dialog Id="CloudConfirm" Width="370" Height="242" Title="云栈安装程序">
+<Control Id="Title" Type="Text" X="20" Y="12" Width="330" Height="26" Text="{\CloudTitle}确认安装"/>
+<Control Id="Location" Type="Text" X="21" Y="46" Width="328" Height="33" Text="[APPROOT]"/>
+<Control Id="Cost" Type="VolumeCostList" X="20" Y="82" Width="330" Height="100" Fixed="yes" Sunken="yes" Text="{70}{75}{85}{85}{0}"/>
+<Control Id="Line" Type="Line" X="0" Y="194" Width="370" Height="0"/>
+<Control Id="Back" Type="PushButton" X="20" Y="205" Width="72" Height="24" Text="上一步"><Publish Event="NewDialog" Value="CloudWelcome">1</Publish></Control>
+<Control Id="Install" Type="PushButton" X="194" Y="205" Width="76" Height="24" Default="yes" Text="安装"><Publish Event="EndDialog" Value="Return">1</Publish></Control>
+<Control Id="Cancel" Type="PushButton" X="278" Y="205" Width="72" Height="24" Cancel="yes" Text="取消"><Publish Event="EndDialog" Value="Exit">1</Publish></Control>
+</Dialog>
+<DialogRef Id="BrowseDlg"/>
+<Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchCloud" Order="1">WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed AND NOT REMOVE</Publish>
+<DialogRef Id="ProgressDlg"/><DialogRef Id="FatalError"/><DialogRef Id="UserExit"/><DialogRef Id="ExitDialog"/><DialogRef Id="FilesInUse"/><DialogRef Id="MsiRMFilesInUse"/><DialogRef Id="ErrorDlg"/>
+<Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999">1</Publish>
+<InstallUISequence>
+<Show Dialog="CloudWelcome" Before="ProgressDlg">NOT Installed AND NOT PATCH</Show>
+</InstallUISequence>
+</UI>
+<UIRef Id="WixUI_Common"/>
+</Product></Wix>
+
+
+
+
