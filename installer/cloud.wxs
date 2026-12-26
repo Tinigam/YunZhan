@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-<Product Id="*" Name="云栈" Language="2052" Codepage="936" Version="1.1.1" Manufacturer="云栈" UpgradeCode="1FB96A83-0935-4913-91B4-027DBBD46544">
+<Product Id="*" Name="云栈" Language="2052" Codepage="936" Version="1.2.0" Manufacturer="云栈" UpgradeCode="1FB96A83-0935-4913-91B4-027DBBD46544">
 <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" SummaryCodepage="936" Description="云栈 · Windows 安装程序"/>
-<MajorUpgrade DowngradeErrorMessage="已安装更新版本的云栈。"/>
+<Property Id="ConfirmTitle" Value="确认安装"/>
+<Property Id="InstallText" Value="安装"/>
+<Property Id="RESUMEINSTALL" Secure="yes"/>
+<Binary Id="UpgradeCodeCA" SourceFile="build\Upgrade.CA.dll"/>
+<CustomAction Id="RestoreInstall" BinaryKey="UpgradeCodeCA" DllEntry="RestoreInstall" Execute="firstSequence" Return="check" />
+<InstallExecuteSequence><Custom Action="RestoreInstall" Before="CostInitialize">WIX_UPGRADE_DETECTED AND NOT Installed</Custom></InstallExecuteSequence><MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="已安装更新版本的云栈。"/>
 <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
 <Condition Message="请使用 64 位 Windows 10 或更新版本。">Installed OR (VersionNT64 AND VersionNT &gt;= 603)</Condition>
 <Icon Id="YunZhan.ico" SourceFile="assets\icon.ico"/>
@@ -85,13 +90,13 @@
 <Control Id="Cancel" Type="PushButton" X="278" Y="205" Width="72" Height="24" Cancel="yes" Text="取消"><Publish Event="EndDialog" Value="Exit">1</Publish></Control>
 </Dialog>
 <Dialog Id="CloudConfirm" Width="370" Height="242" Title="云栈安装程序">
-<Control Id="Title" Type="Text" X="20" Y="12" Width="330" Height="26" Text="{\CloudTitle}确认安装"/>
+<Control Id="Title" Type="Text" X="20" Y="12" Width="330" Height="26" Text="{\CloudTitle}[ConfirmTitle]"/>
 <Control Id="Location" Type="Text" X="21" Y="46" Width="328" Height="33" Text="[APPROOT]"/>
 <Control Id="Cost" Type="VolumeCostList" X="20" Y="82" Width="330" Height="72" Fixed="yes" Sunken="yes" Text="{70}{75}{85}{85}{0}"/>
 <Control Id="Line" Type="Line" X="0" Y="194" Width="370" Height="0"/>
 <Control Id="ReadTerms" Type="CheckBox" X="20" Y="164" Width="240" Height="19" Property="TermsRead" CheckBoxValue="1" Text="已阅读用户协议、隐私说明与风险提示"/>
-<Control Id="ViewTerms" Type="PushButton" X="261" Y="162" Width="89" Height="22" Text="查看协议与许可"><Publish Event="SpawnDialog" Value="LegalDlg">1</Publish></Control><Control Id="Back" Type="PushButton" X="20" Y="205" Width="72" Height="24" Text="上一步"><Publish Event="NewDialog" Value="CloudWelcome">1</Publish></Control>
-<Control Id="Install" Type="PushButton" X="194" Y="205" Width="76" Height="24" Default="yes" Text="安装" Disabled="yes"><Publish Event="EndDialog" Value="Return">TermsRead = 1</Publish><Condition Action="enable">TermsRead = 1</Condition><Condition Action="disable">NOT TermsRead</Condition></Control>
+<Control Id="ViewTerms" Type="PushButton" X="261" Y="162" Width="89" Height="22" Text="查看协议与许可"><Publish Event="SpawnDialog" Value="LegalDlg">1</Publish></Control><Control Id="Back" Type="PushButton" X="20" Y="205" Width="72" Height="24" Text="上一步"><Publish Event="NewDialog" Value="CloudWelcome">1</Publish><Condition Action="hide">RESUMEINSTALL</Condition></Control>
+<Control Id="Install" Type="PushButton" X="194" Y="205" Width="76" Height="24" Default="yes" Text="[InstallText]" Disabled="yes"><Publish Event="EndDialog" Value="Return">TermsRead = 1</Publish><Condition Action="enable">TermsRead = 1</Condition><Condition Action="disable">NOT TermsRead</Condition></Control>
 <Control Id="Cancel" Type="PushButton" X="278" Y="205" Width="72" Height="24" Cancel="yes" Text="取消"><Publish Event="EndDialog" Value="Exit">1</Publish></Control>
 </Dialog>
 <DialogRef Id="BrowseDlg"/>
@@ -99,13 +104,10 @@
 <DialogRef Id="ProgressDlg"/><DialogRef Id="FatalError"/><DialogRef Id="UserExit"/><DialogRef Id="ExitDialog"/><DialogRef Id="FilesInUse"/><DialogRef Id="MsiRMFilesInUse"/><DialogRef Id="ErrorDlg"/>
 <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999">1</Publish>
 <InstallUISequence>
-<Show Dialog="CloudWelcome" Before="ProgressDlg">NOT Installed AND NOT PATCH</Show>
+<Custom Action="RestoreInstall" Before="CostInitialize">WIX_UPGRADE_DETECTED AND NOT Installed</Custom>
+<Show Dialog="CloudConfirm" Before="CloudWelcome">NOT Installed AND NOT PATCH AND RESUMEINSTALL</Show>
+<Show Dialog="CloudWelcome" Before="ProgressDlg">NOT Installed AND NOT PATCH AND NOT RESUMEINSTALL</Show>
 </InstallUISequence>
 </UI>
 <UIRef Id="WixUI_Common"/>
 </Product></Wix>
-
-
-
-
-

@@ -85,7 +85,7 @@
 <CheckBox Name="askDir" Margin="0,13,0,0" VerticalContentAlignment="Center" Foreground="{DynamicResource c172A40}" Content="每次下载前询问保存位置"/>
 <TextBlock Name="dirInfo" TextWrapping="Wrap" FontSize="13" Margin="0,12,0,0" Foreground="{DynamicResource c63788C}"/>
 </StackPanel></Border>
-<TextBlock Text="浏览器扩展" FontSize="18" FontWeight="SemiBold" Margin="0,22,0,10"/><Border CornerRadius="12" Padding="18" Background="{DynamicResource cF3F6F9}"><StackPanel Name="pluginOptions"/></Border><TextBlock Text="关于云栈" FontSize="18" FontWeight="SemiBold" Margin="0,22,0,10"/><WrapPanel Name="legalOptions" Margin="0,0,0,20"/>
+<TextBlock Text="浏览器扩展" FontSize="18" FontWeight="SemiBold" Margin="0,22,0,10"/><Border CornerRadius="12" Padding="18" Background="{DynamicResource cF3F6F9}"><StackPanel Name="pluginOptions"/></Border><TextBlock Text="关于云栈" FontSize="18" FontWeight="SemiBold" Margin="0,22,0,10"/><WrapPanel Name="updateOptions" Margin="0,0,0,8"/><WrapPanel Name="legalOptions" Margin="0,0,0,20"/>
 <TextBlock Name="appearance" Margin="0,16,0,4"/><Expander Header="连接诊断" Foreground="{DynamicResource c172A40}" Margin="0,14"><StackPanel Margin="16,12"><TextBlock Name="status"/><TextBlock Text="OpenList   ·   127.0.0.1:5244" Margin="0,5"/><TextBlock Name="lifecycle" TextWrapping="Wrap"/><Button Name="power" HorizontalAlignment="Left" Content="停止服务"/></StackPanel></Expander>
 </StackPanel></ScrollViewer></Grid>
 <TextBlock Name="note" Grid.Row="2" VerticalAlignment="Bottom" Foreground="{DynamicResource c62778B}" TextTrimming="CharacterEllipsis"/></Grid></Border>
@@ -123,4 +123,3 @@
 <TextBlock Name="tip" Text="正在检查系统验证…" TextWrapping="Wrap" TextAlignment="Center" Margin="0,24,0,15" Foreground="{DynamicResource c607789}"/>
 <Button Name="pinOptions" Visibility="Collapsed" Content="Windows 登录选项"/><Button Name="hello" Content="重新验证" Background="{DynamicResource c166F67}" Foreground="White" IsDefault="True"/>
 </StackPanel></Border></Grid></Grid></Window>
-

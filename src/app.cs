@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Net;
 using System.Linq;
@@ -220,7 +220,7 @@ partial class Cloud {
  token=match.Groups[1].Value;
  }
  dynamic me=await Api("me",null);if(g!=generation)return; owner=me["username"];bool admin=owner=="admin";B("add").IsEnabled=B("storage").IsEnabled=B("power").IsEnabled=admin;
- Show("login",false);Show("nav",true);Show("lock",!skipHello&&!disabledByPolicy);Personalize();Show("body",true);Recover();LoadHistory();ReadQueue();if(g!=generation)return;Go(4);w.Activate();OpenPending();
+ Show("login",false);Show("nav",true);Show("lock",!skipHello&&!disabledByPolicy);Personalize();Show("body",true);Recover();LoadHistory();ReadQueue();if(g!=generation)return;Go(4);w.Activate();OpenPending();ScheduleUpdates();
  }catch(Exception ex){token="";T("tip").Text="解锁未完成，请检查 Windows Hello 与本机服务。  "+ex.HResult.ToString("X");}finally{busy=false;B("hello").IsEnabled=true;Show("hello",token=="");}
  }
  static ImageSource bdIcon,quarkIcon;
@@ -634,7 +634,7 @@ partial class Cloud {
  static async void Init(object sender,RoutedEventArgs e){
  var icon=new System.Windows.Media.Imaging.IconBitmapDecoder(typeof(Cloud).Assembly.GetManifestResourceStream("icon.ico"),System.Windows.Media.Imaging.BitmapCreateOptions.PreservePixelFormat,System.Windows.Media.Imaging.BitmapCacheOption.OnLoad).Frames.Last();
  w.Icon=icon;if(!smoke){try{TrayInit();tray.Visible=true;}catch{}}F<Image>("mark").Source=F<Image>("logo").Source=icon;
- LoadGate();ReadStyle();SetupLocation();PluginSetup(); B("options").Click+=(a,b)=>Go(3);F<Canvas>("plot").SizeChanged+=(a,b)=>Chart();F<Border>("track").SizeChanged+=(a,b)=>{double pct;if(Double.TryParse(T("percent").Text.TrimEnd((char)37),out pct))F<Border>("fill").Width=F<Border>("track").ActualWidth*pct/100;};Theme();Clear();Microsoft.Win32.SystemEvents.UserPreferenceChanged+=(a,b)=>w.Dispatcher.BeginInvoke(new Action(Theme));
+ LoadGate();ReadStyle();SetupLocation();PluginSetup();SetupUpdates(); B("options").Click+=(a,b)=>Go(3);F<Canvas>("plot").SizeChanged+=(a,b)=>Chart();F<Border>("track").SizeChanged+=(a,b)=>{double pct;if(Double.TryParse(T("percent").Text.TrimEnd((char)37),out pct))F<Border>("fill").Width=F<Border>("track").ActualWidth*pct/100;};Theme();Clear();Microsoft.Win32.SystemEvents.UserPreferenceChanged+=(a,b)=>w.Dispatcher.BeginInvoke(new Action(Theme));
  await Task.Yield();
  // PROBE
  Unlock();
@@ -657,14 +657,3 @@ partial class Cloud {
  if(smoke){w.ShowInTaskbar=false;w.Opacity=0;}app.Run(w);
  }
 }
-
-
-
-
-
-
-
-
-
-
-

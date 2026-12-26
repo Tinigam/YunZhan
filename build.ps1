@@ -52,9 +52,16 @@ try {
     if ($LASTEXITCODE) { throw 'C# build failed' }
     if (!$AppOnly) {
         Expand-PinnedPackage wix 'https://api.nuget.org/v3-flatcontainer/wix/3.14.1/wix.3.14.1.nupkg' '15D50463C73DCE31FBEA5440AC33AF47E92D54D4188166D207E9E39577B8FE0F'
+        $tools=(Resolve-Path '.deps/wix/tools').Path
+        $dtf="$tools/sdk/Microsoft.Deployment.WindowsInstaller.dll"
+        & "$f/csc.exe" /nologo /target:library /out:build\Upgrade.dll "/r:$dtf" installer\Upgrade.cs
+        if ($LASTEXITCODE) { throw 'Upgrade action build failed' }
+        '<configuration><startup useLegacyV2RuntimeActivationPolicy="true"><supportedRuntime version="v4.0"/></startup></configuration>' | Set-Content build/CustomAction.config -Encoding ASCII
+        & "$tools/sdk/MakeSfxCA.exe" "$PSScriptRoot/build/Upgrade.CA.dll" "$tools/sdk/x64/sfxca.dll" "$PSScriptRoot/build/Upgrade.dll" $dtf "$PSScriptRoot/build/CustomAction.config"
+        if ($LASTEXITCODE) { throw 'Upgrade packaging failed' }
         & ./.deps/wix/tools/candle.exe -nologo -arch x64 -out build/cloud.wixobj installer/cloud.wxs
         if ($LASTEXITCODE) { throw 'WiX compilation failed' }
-        & ./.deps/wix/tools/light.exe -nologo -ext WixUIExtension -ext WixUtilExtension -cultures:zh-cn -pdbout build/cloud.wixpdb -out dist/YunZhan-1.1.1-x64.msi build/cloud.wixobj
+        & ./.deps/wix/tools/light.exe -nologo -ext WixUIExtension -ext WixUtilExtension -cultures:zh-cn -pdbout build/cloud.wixpdb -out dist/YunZhan-1.2.0-x64.msi build/cloud.wixobj
         if ($LASTEXITCODE) { throw 'WiX linking failed' }
     }
 } finally {
