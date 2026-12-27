@@ -52,7 +52,12 @@ partial class Cloud{
  foreach(string scheme in new[]{"yunzhan","baiduyunguanjia"}){
  var check=new CheckBox{Content=scheme=="yunzhan"?"允许浏览器打开云栈":"接收百度客户端唤起（实验功能）",IsChecked=Ours(scheme),Margin=new Thickness(0,12,0,0),VerticalContentAlignment=VerticalAlignment.Center};
  check.SetResourceReference(Control.ForegroundProperty,"c172A40");
- check.Click+=(s,e)=>{if(!RegisterScheme(scheme,check.IsChecked==true)){check.IsChecked=Ours(scheme);Notice("协议已被占用或无法修改，已保留原设置。");}};p.Children.Add(check);}
+ check.Click+=(s,e)=>{if(!RegisterScheme(scheme,check.IsChecked==true)){check.IsChecked=Ours(scheme);string handler="";
+ try{using(var k=Microsoft.Win32.Registry.ClassesRoot.OpenSubKey(scheme+@"\shell\open\command")){
+ string raw=k==null?null:k.GetValue("") as string;
+ if(!String.IsNullOrWhiteSpace(raw)){raw=raw.Trim();handler=Path.GetFileName(raw.StartsWith("\"")?raw.Split('"')[1]:raw.Split(' ')[0]);}
+ }}catch{}
+ Notice(String.IsNullOrEmpty(handler)?"无法修改 "+scheme+" 协议，请检查系统默认应用设置。":scheme+" 当前由 "+handler+" 打开，已保留原设置。");}};p.Children.Add(check);}
  }
  static string Packet(string raw){
  try{

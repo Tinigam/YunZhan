@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-<Product Id="*" Name="云栈" Language="2052" Codepage="936" Version="1.2.1" Manufacturer="云栈" UpgradeCode="1FB96A83-0935-4913-91B4-027DBBD46544">
+<Product Id="*" Name="云栈" Language="2052" Codepage="936" Version="1.2.2" Manufacturer="云栈" UpgradeCode="1FB96A83-0935-4913-91B4-027DBBD46544">
 <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" SummaryCodepage="936" Description="云栈 · Windows 安装程序"/>
 <Property Id="ConfirmTitle" Value="确认安装"/>
 <Property Id="InstallText" Value="安装"/>
 <Property Id="RESUMEINSTALL" Secure="yes"/>
 <Binary Id="UpgradeCodeCA" SourceFile="build\Upgrade.CA.dll"/>
 <CustomAction Id="RestoreInstall" BinaryKey="UpgradeCodeCA" DllEntry="RestoreInstall" Execute="firstSequence" Return="check" />
-<InstallExecuteSequence><Custom Action="RestoreInstall" Before="CostInitialize">WIX_UPGRADE_DETECTED AND NOT Installed</Custom></InstallExecuteSequence><MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="已安装更新版本的云栈。"/>
+<CustomAction Id="UpdateProtocols" BinaryKey="UpgradeCodeCA" DllEntry="UpdateProtocols" Execute="immediate" Return="ignore"/><InstallExecuteSequence><Custom Action="UpdateProtocols" After="InstallFinalize">NOT UPGRADINGPRODUCTCODE AND (NOT Installed OR REMOVE="ALL")</Custom><Custom Action="RestoreInstall" Before="CostInitialize">WIX_UPGRADE_DETECTED AND NOT Installed</Custom></InstallExecuteSequence><MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="已安装更新版本的云栈。"/>
 <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
 <Condition Message="请使用 64 位 Windows 10 或更新版本。">Installed OR (VersionNT64 AND VersionNT &gt;= 603)</Condition>
 <Icon Id="YunZhan.ico" SourceFile="assets\icon.ico"/>

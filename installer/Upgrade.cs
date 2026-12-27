@@ -25,4 +25,15 @@ public class Upgrade {
    return ActionResult.Success;
   }catch(Exception ex){s.Log("Install path lookup: "+ex.GetType().Name);return ActionResult.Success;}
  }
+ [CustomAction]
+ public static ActionResult UpdateProtocols(Session s){
+  string exe=Path.Combine(s.GetTargetPath("LOCAL"),"云栈.exe");
+  bool remove=s["REMOVE"]=="ALL";
+  if(!remove&&!File.Exists(exe))return ActionResult.Success;
+  foreach(string scheme in new[]{"yunzhan","baiduyunguanjia"}){
+   try{CloudProtocols.Change(scheme,"\""+exe+"\" \"%1\"",remove);}
+   catch(Exception e){s.Log("Protocol "+scheme+": "+e.GetType().Name);}
+  }
+  return ActionResult.Success;
+ }
 }

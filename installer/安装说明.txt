@@ -3,11 +3,11 @@
 从开始菜单打开云栈，在「网盘」中连接百度或夸克。
 
 前往「设置 → 浏览器扩展」安装 Edge 商店版并允许浏览器打开云栈。如已手动加载旧版，请先移除旧版。
-如果之前使用过便携版，请先在旧版设置中关闭旧的唤起协议，退出旧版后在安装版中重新启用。
+安装时自动迁移旧版云栈已启用的唤起协议。其他应用的协议保持不变。
 两版的网盘连接数据库相互独立，同一 Windows 账户的部分设置和传输记录共用。同时只运行一个版本。
 
 本机需要 .NET Framework 4.8 和 Microsoft Edge WebView2 Runtime。
-卸载仅移除程序及快捷方式，不删除用户的数据库、设置或下载文件。卸载前可在设置中关闭唤起协议。
+卸载仅移除程序及快捷方式，不删除用户的数据库、设置或下载文件。卸载时清理本版本注册的唤起协议。
 
 随附组件
 OpenList v4.2.10 原版可执行程序
@@ -15,3 +15,4 @@ OpenList v4.2.10 原版可执行程序
 对应源代码 https://github.com/OpenListTeam/OpenList/archive/refs/tags/v4.2.10.tar.gz
 Microsoft Edge WebView2 SDK
 许可证及声明见 Local 文件夹中的 WebView2-LICENSE.txt 和 WebView2-NOTICE.txt
+

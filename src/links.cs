@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Text;
 using System.IO;
@@ -61,17 +61,12 @@ partial class Cloud{
  try{
  string key=@"Software\Classes\"+scheme;
  if(enable){
- using(var existing=Registry.ClassesRoot.OpenSubKey(scheme))if(existing!=null)return Ours(scheme);
+ using(var existing=Registry.ClassesRoot.OpenSubKey(scheme))if(existing!=null)return Ours(scheme)||CloudProtocols.Change(scheme,command,false);
  using(var choice=Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\"+scheme+@"\UserChoice"))if(choice!=null)return false;
  using(var k=Registry.CurrentUser.CreateSubKey(key)){k.SetValue("","URL:云栈分享");k.SetValue("URL Protocol","");using(var sub=k.CreateSubKey(@"shell\open\command"))sub.SetValue("",command);}
  return Ours(scheme);
  }
- if(!Ours(scheme))return false;
- using(var k=Registry.CurrentUser.OpenSubKey(key,true)){
- k.DeleteSubKey(@"shell\open\command");k.DeleteSubKey(@"shell\open");k.DeleteSubKey("shell");k.DeleteValue("URL Protocol");k.DeleteValue("");
- if(k.ValueCount!=0||k.SubKeyCount!=0)return true;}
- Registry.CurrentUser.DeleteSubKey(key);return true;
- }catch{return false;}
+ return CloudProtocols.Change(scheme,command,true); }catch{return false;}
  }
  static void SharePanel(){
  if(token==""||writing||shareOpen)return;
@@ -216,6 +211,3 @@ partial class Cloud{
  }catch{if(g==generation)Go(2);}
  }
 }
-
-
-
