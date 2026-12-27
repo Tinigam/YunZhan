@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-<Product Id="*" Name="云栈" Language="2052" Codepage="936" Version="1.2.0" Manufacturer="云栈" UpgradeCode="1FB96A83-0935-4913-91B4-027DBBD46544">
+<Product Id="*" Name="云栈" Language="2052" Codepage="936" Version="1.2.1" Manufacturer="云栈" UpgradeCode="1FB96A83-0935-4913-91B4-027DBBD46544">
 <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" SummaryCodepage="936" Description="云栈 · Windows 安装程序"/>
 <Property Id="ConfirmTitle" Value="确认安装"/>
 <Property Id="InstallText" Value="安装"/>
@@ -49,7 +49,11 @@
 <Shortcut Id="DesktopShortcut" Name="云栈" Target="[LOCAL]云栈.exe" WorkingDirectory="LOCAL" Icon="YunZhan.ico" IconIndex="0"/>
 </Component></DirectoryRef>
 <DirectoryRef Id="EXTENSION"><Component Id="ExtensionFiles" Guid="A3C13BDE-C566-4B0B-989B-F399FCEAF39A">
-<File Id="Manifest" Source="extension\manifest.json"/><File Id="Menu" Source="extension\menu.js"/>
+<File Id="ExtIcon16" Source="extension\icon16.png"/>
+<File Id="ExtIcon32" Source="extension\icon32.png"/>
+<File Id="ExtIcon48" Source="extension\icon48.png"/>
+<File Id="ExtIcon128" Source="extension\icon128.png"/>
+<File Id="ExtIcon256" Source="extension\icon256.png"/><File Id="ExtLicense" Source="extension\LICENSE.txt"/><File Id="Manifest" Source="extension\manifest.json"/><File Id="Menu" Source="extension\menu.js"/>
 <File Id="Bridge" Source="extension\bridge.js"/><File Id="Page" Source="extension\page.js"/>
 <File Id="Popup" Source="extension\popup.html"/><File Id="PopupScript" Source="extension\popup.js"/>
 <RegistryValue Root="HKCU" Key="Software\YunZhan\Installer" Name="Extension" Type="integer" Value="1" KeyPath="yes"/>

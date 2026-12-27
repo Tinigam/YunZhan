@@ -1,14 +1,14 @@
-# 云栈 · YunZhan
+﻿# 云栈 · YunZhan
 
 Windows 桌面网盘客户端，使用 WPF 和本地 OpenList 管理百度网盘与夸克网盘。
 
-**[下载 Windows x64 安装包](https://github.com/Tinigam/YunZhan/releases/latest/download/YunZhan-1.2.0-x64.msi)** · [版本记录](https://github.com/Tinigam/YunZhan/releases) · [浏览器扩展说明](docs/分享下载说明.txt)
+**[下载 Windows x64 安装包](https://github.com/Tinigam/YunZhan/releases/latest/download/YunZhan-1.2.1-x64.msi)** · [版本记录](https://github.com/Tinigam/YunZhan/releases) · [浏览器扩展说明](docs/分享下载说明.txt)
 
 ![概览页，使用模拟数据](docs/dashboard.png)
 
 ## 更新
 
-从 1.2.0 起，客户端每天检查 GitHub 正式版，可在「设置 → 关于云栈」关闭自动检查或立即检查。首次从旧版升级请退出托盘，再运行新版 MSI。请保留原安装目录，以便沿用网盘数据。
+从 1.2.1 起，客户端每天检查 GitHub 正式版，可在「设置 → 关于云栈」关闭自动检查或立即检查。首次从旧版升级请退出托盘，再运行新版 MSI。请保留原安装目录，以便沿用网盘数据。
 
 ## 使用
 
@@ -25,7 +25,7 @@ Windows 桌面网盘客户端，使用 WPF 和本地 OpenList 管理百度网盘
 - 支持分享链接、提取码和可选的 Edge / Chrome 扩展
 - 深色与浅色模式、主题色、Windows Hello 和 PIN
 
-分享页是否能直接下载取决于网盘规则，部分文件需要先转存。浏览器扩展需要在浏览器中手动加载。
+分享页是否能直接下载取决于网盘规则，部分文件需要先转存。[Edge 商店安装云栈扩展](https://microsoftedge.microsoft.com/addons/detail/deaifjgmpgalheeooabeolfolikahmfc)，无需开发者模式。若已手动加载旧版，请先移除旧版。
 
 ## 隐私与安全
 
@@ -43,7 +43,7 @@ OpenList 默认仅监听本机 127.0.0.1:5244。百度授权使用 api.oplist.or
 .\build.ps1
 ~~~
 
-构建脚本会将依赖放入 .deps，生成 dist/Local/云栈.exe 和 dist/YunZhan-1.2.0-x64.msi。也可使用 -AppOnly 仅构建便携版。源代码位于 src，浏览器扩展位于 extension，WiX 安装配置位于 installer。
+构建脚本会将依赖放入 .deps，生成 dist/Local/云栈.exe 和 dist/YunZhan-1.2.1-x64.msi。也可使用 -AppOnly 仅构建便携版。源代码位于 src，浏览器扩展位于 extension，WiX 安装配置位于 installer。
 
 ## 第三方组件
 

@@ -39,10 +39,16 @@ partial class Cloud{
  }
  var p=F<StackPanel>("pluginOptions");p.Children.Clear();
  var row=new WrapPanel();p.Children.Add(row);
- var ext=Btn("打开扩展目录",true);var help=Btn("安装与更新");row.Children.Add(ext);row.Children.Add(help);
+ var edge=Btn("安装 Edge 扩展",true);var ext=Btn("本地扩展目录");var help=Btn("安装说明");
+ row.Children.Add(edge);row.Children.Add(ext);row.Children.Add(help);
+ const string storeUrl="https://microsoftedge.microsoft.com/addons/detail/deaifjgmpgalheeooabeolfolikahmfc";
+ edge.Click+=(s,e)=>{
+  try{System.Diagnostics.Process.Start("microsoft-edge:"+storeUrl);}
+  catch{try{System.Diagnostics.Process.Start(storeUrl);}catch{Notice("请用 Edge 打开 "+storeUrl);}}
+ };
  string folder=Path.GetFullPath(Path.Combine(dir,"..","云栈扩展"));
  ext.Click+=(s,e)=>System.Diagnostics.Process.Start("explorer.exe","\""+folder+"\"");
- help.Click+=(s,e)=>Notice(w,"Edge 打开 edge://extensions，Chrome 打开 chrome://extensions。\n\n首次安装时开启开发人员模式，点击「加载解压缩的扩展」，选择「云栈扩展」目录。\n\n已经安装时，点击扩展卡片上的重新加载按钮，再刷新分享页。点击浏览器扩展图标可以恢复原下载按钮。","浏览器扩展");
+ help.Click+=(s,e)=>Notice(w,"Edge  ·  点击「安装 Edge 扩展」，在商店确认添加。无需开发者模式。若已手动加载旧版，请先在 edge://extensions 移除旧版。\n\nChrome  ·  在 chrome://extensions 开启开发者模式，加载本地扩展目录。\n\n勾选「允许浏览器打开云栈」，刷新分享页即可使用。","浏览器扩展");
  foreach(string scheme in new[]{"yunzhan","baiduyunguanjia"}){
  var check=new CheckBox{Content=scheme=="yunzhan"?"允许浏览器打开云栈":"接收百度客户端唤起（实验功能）",IsChecked=Ours(scheme),Margin=new Thickness(0,12,0,0),VerticalContentAlignment=VerticalAlignment.Center};
  check.SetResourceReference(Control.ForegroundProperty,"c172A40");
@@ -76,6 +82,3 @@ partial class Cloud{
  return await browser.ExecuteScriptAsync(call+"true)")=="\"ok\""?"已勾选 "+names.Length+" 项，请核对后点击网页下载。":"请核对网页勾选项，确认后再下载。";
  }
 }
-
-
-

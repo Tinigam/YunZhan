@@ -1,11 +1,37 @@
 {
- "manifest_version":3,
- "name":"云栈 · 分享下载",
- "version":"1.1.0",
- "description":"从百度、夸克分享页打开本机云栈。传递分享地址、链接自带的提取码、当前目录和已勾选的文件名。",
- "permissions":["contextMenus","storage"],
- "background":{"service_worker":"menu.js"},
- "action":{"default_popup":"popup.html","default_title":"云栈分享下载"},
- "content_scripts":[{"matches":["https://pan.baidu.com/*","https://pan.quark.cn/*"],"js":["bridge.js","page.js"],"run_at":"document_start"}]
+  "manifest_version": 3,
+  "name": "云栈 · 分享下载",
+  "version": "1.1.1",
+  "description": "配合 Windows 版云栈，将百度网盘、夸克网盘分享链接及所选文件交给本机客户端下载。支持右键发送链接，可关闭网页下载按钮接管。",
+  "permissions": [
+    "contextMenus",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "menu.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "云栈分享下载"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pan.baidu.com/s/*",
+        "https://pan.baidu.com/share/init*",
+        "https://pan.quark.cn/s/*"
+      ],
+      "js": [
+        "bridge.js",
+        "page.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
 }
-

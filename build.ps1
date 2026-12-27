@@ -61,7 +61,7 @@ try {
         if ($LASTEXITCODE) { throw 'Upgrade packaging failed' }
         & ./.deps/wix/tools/candle.exe -nologo -arch x64 -out build/cloud.wixobj installer/cloud.wxs
         if ($LASTEXITCODE) { throw 'WiX compilation failed' }
-        & ./.deps/wix/tools/light.exe -nologo -ext WixUIExtension -ext WixUtilExtension -cultures:zh-cn -pdbout build/cloud.wixpdb -out dist/YunZhan-1.2.0-x64.msi build/cloud.wixobj
+        & ./.deps/wix/tools/light.exe -nologo -ext WixUIExtension -ext WixUtilExtension -cultures:zh-cn -pdbout build/cloud.wixpdb -out dist/YunZhan-1.2.1-x64.msi build/cloud.wixobj
         if ($LASTEXITCODE) { throw 'WiX linking failed' }
     }
 } finally {

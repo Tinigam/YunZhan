@@ -12,7 +12,7 @@ using System.Text.RegularExpressions;
 using System.Collections.Generic;
 
 partial class Cloud {
- const string CloudVersion="1.2.0";
+ const string CloudVersion="1.2.1";
  const string Releases="https://github.com/Tinigam/YunZhan/releases/";
  const string LatestApi="https://api.github.com/repos/Tinigam/YunZhan/releases/latest";
  static readonly string UpdateDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"YunZhan","Updates");
